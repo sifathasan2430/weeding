@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasfia & Toky — Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:       #C9A96E;
+      --gold-light: #E8D5A3;
+      --blush:      #F5E6DD;
+      --rose:       #D4977A;
+      --deep:       #2C1A12;
+      --ivory:      #FAF6EF;
+      --sage:       #8A9E85;
+    }
+
+    /* ── PAGE ── */
+    body {
+      background: var(--deep);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── PETALS BACKGROUND ── */
+    .petal-field {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      width: 10px; height: 14px;
+      background: var(--rose);
+      border-radius: 50% 0 50% 0;
+      opacity: 0;
+      animation: falling linear infinite;
+    }
+    @keyframes falling {
+      0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.55; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── CARD WRAPPER ── */
+    .card-wrap {
+      position: relative; z-index: 1;
+      width: min(680px, 96vw);
+      margin: 24px auto;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--ivory);
+      border: 1.5px solid var(--gold);
+      border-radius: 4px;
+      padding: clamp(36px, 8vw, 72px) clamp(28px, 7vw, 64px);
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 8px var(--deep),
+        0 0 0 10px var(--gold),
+        0 24px 80px rgba(0,0,0,.55);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: riseIn 1.1s cubic-bezier(.22,.68,0,1.2) 0.3s forwards;
+    }
+    @keyframes riseIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* corner ornaments */
+    .card::before, .card::after,
+    .card-inner::before, .card-inner::after {
+      content: '✦';
+      position: absolute;
+      font-size: 18px;
+      color: var(--gold);
+      opacity: .7;
+    }
+    .card::before { top: 18px;  left: 18px; }
+    .card::after  { top: 18px;  right: 18px; }
+    .card-inner::before { bottom: 18px; left: 18px; }
+    .card-inner::after  { bottom: 18px; right: 18px; }
+    .card-inner { position: relative; }
+
+    /* ── HEADER ── */
+    .header {
+      text-align: center;
+      margin-bottom: clamp(18px, 4vw, 32px);
+    }
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(9px, 1.8vw, 11px);
+      letter-spacing: .35em;
+      color: var(--sage);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeSlide .8s ease 1s forwards;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 10px 0;
+      opacity: 0;
+      animation: fadeSlide .8s ease 1.15s forwards;
+    }
+    .divider-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .divider-icon { color: var(--gold); font-size: 16px; flex-shrink: 0; }
+
+    /* ── NAMES ── */
+    .names {
+      text-align: center;
+      margin: 8px 0 6px;
+    }
+    .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--deep);
+      line-height: 1;
+      opacity: 0;
+    }
+    .name-bride {
+      font-size: clamp(54px, 13vw, 88px);
+      animation: nameIn 1s cubic-bezier(.22,.68,0,1.1) 1.3s forwards;
+    }
+    .name-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 6vw, 40px);
+      color: var(--gold);
+      display: block;
+      margin: 2px 0;
+      opacity: 0;
+      animation: fadeSlide .8s ease 1.6s forwards;
+    }
+    .name-groom {
+      font-size: clamp(54px, 13vw, 88px);
+      animation: nameIn 1s cubic-bezier(.22,.68,0,1.1) 1.5s forwards;
+    }
+    @keyframes nameIn {
+      0%   { opacity: 0; transform: scale(.88); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes fadeSlide {
+      0%   { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── INVITE TEXT ── */
+    .invite-body {
+      text-align: center;
+      margin: clamp(14px, 3.5vw, 28px) 0;
+      opacity: 0;
+      animation: fadeSlide .9s ease 2s forwards;
+    }
+    .invite-body p {
+      font-size: clamp(12px, 2.4vw, 15px);
+      color: #5a4030;
+      line-height: 1.8;
+      letter-spacing: .06em;
+    }
+    .invite-body p + p { margin-top: 6px; }
+    .italic-accent {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(15px, 3vw, 19px);
+      color: var(--rose);
+    }
+
+    /* ── DATE BLOCK ── */
+    .date-block {
+      background: var(--deep);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      padding: clamp(18px, 4vw, 28px) clamp(20px, 5vw, 40px);
+      text-align: center;
+      margin: clamp(18px, 4vw, 32px) auto;
+      max-width: 380px;
+      opacity: 0;
+      animation: fadeSlide 1s ease 2.3s forwards;
+      position: relative;
+      overflow: hidden;
+    }
+    .date-block::before {
+      content: '';
+      position: absolute; inset: 6px;
+      border: 1px solid rgba(201,169,110,.25);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .date-day {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(42px, 10vw, 64px);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--gold);
+      text-shadow: 0 0 28px rgba(201,169,110,.4);
+      animation: pulse 3s ease-in-out 3s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { text-shadow: 0 0 28px rgba(201,169,110,.4); }
+      50%      { text-shadow: 0 0 52px rgba(201,169,110,.8); }
+    }
+    .date-month {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(11px, 2.4vw, 14px);
+      letter-spacing: .4em;
+      margin-top: 4px;
+    }
+    .date-year {
+      font-family: 'Lato', sans-serif;
+      font-size: clamp(11px, 2.2vw, 13px);
+      letter-spacing: .25em;
+      margin-top: 6px;
+      color: var(--gold-light);
+      opacity: .75;
+    }
+    .date-caption {
+      margin-top: 12px;
+      font-size: clamp(10px, 2vw, 12px);
+      letter-spacing: .2em;
+      color: var(--sage);
+      font-family: 'Cinzel', serif;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown {
+      display: flex; justify-content: center; gap: clamp(12px, 3vw, 28px);
+      margin: clamp(16px, 3.5vw, 28px) 0;
+      opacity: 0;
+      animation: fadeSlide .9s ease 2.6s forwards;
+      flex-wrap: wrap;
+    }
+    .cd-unit {
+      display: flex; flex-direction: column; align-items: center;
+      min-width: 58px;
+    }
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 7vw, 50px);
+      font-weight: 300;
+      color: var(--deep);
+      line-height: 1;
+    }
+    .cd-label {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(8px, 1.6vw, 10px);
+      letter-spacing: .25em;
+      color: var(--sage);
+      margin-top: 4px;
+    }
+    .cd-sep {
+      font-size: 28px;
+      color: var(--gold);
+      align-self: flex-start;
+      padding-top: 8px;
+      opacity: .6;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      margin-top: clamp(18px, 4vw, 30px);
+      opacity: 0;
+      animation: fadeSlide .9s ease 2.9s forwards;
+    }
+    .footer-monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 6vw, 42px);
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: .06em;
+    }
+    .footer-note {
+      font-size: clamp(10px, 1.8vw, 12px);
+      color: #9c7a60;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    /* ── HEART BURST ── */
+    .hearts {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .heart-dot {
+      position: absolute;
+      font-size: 14px;
+      opacity: 0;
+      animation: heartFloat linear infinite;
+    }
+    @keyframes heartFloat {
+      0%   { opacity: 0; transform: translateY(0) scale(.6); }
+      15%  { opacity: .7; }
+      85%  { opacity: .3; }
+      100% { opacity: 0; transform: translateY(-80px) scale(1.3); }
+    }
+
+    /* ── RINGS ANIMATION ── */
+    .rings-wrap {
+      display: flex; justify-content: center; align-items: center;
+      margin: clamp(6px, 2vw, 12px) 0;
+      opacity: 0;
+      animation: fadeSlide .8s ease 1.8s forwards;
+      gap: -8px;
+    }
+    .ring {
+      width: clamp(28px, 5.5vw, 38px);
+      height: clamp(28px, 5.5vw, 38px);
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      position: relative;
+      animation: ringSpinA 4s ease-in-out infinite;
+      box-shadow: 0 0 12px rgba(201,169,110,.25);
+    }
+    .ring:last-child { animation-name: ringSpinB; margin-left: -8px; }
+    @keyframes ringSpinA {
+      0%,100% { transform: rotate(0deg); }
+      50%      { transform: rotate(12deg) scale(1.05); }
+    }
+    @keyframes ringSpinB {
+      0%,100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-12deg) scale(1.05); }
+    }
+
+    /* ── REDUCE MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .card, .eyebrow, .divider, .name, .name-amp, .invite-body,
+      .date-block, .countdown, .footer, .rings-wrap { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling petals -->
+  <div class="petal-field" id="petalField"></div>
+
+  <div class="card-wrap">
+    <div class="card">
+      <div class="card-inner">
+
+        <!-- floating hearts inside card -->
+        <div class="hearts" id="heartsContainer"></div>
+
+        <!-- HEADER -->
+        <div class="header">
+          <div class="eyebrow">Together with their families</div>
+        </div>
+
+        <div class="divider">
+          <div class="divider-line"></div>
+          <div class="divider-icon">❧</div>
+          <div class="divider-line"></div>
+        </div>
+
+        <!-- NAMES -->
+        <div class="names">
+          <div class="name name-bride">Tasfia</div>
+          <span class="name-amp">&amp;</span>
+          <div class="name name-groom">Toky</div>
+        </div>
+
+        <!-- RINGS -->
+        <div class="rings-wrap">
+          <div class="ring"></div>
+          <div class="ring"></div>
+        </div>
+
+        <div class="divider">
+          <div class="divider-line"></div>
+          <div class="divider-icon">✦</div>
+          <div class="divider-line"></div>
+        </div>
+
+        <!-- INVITE TEXT -->
+        <div class="invite-body">
+          <p>request the honour of your presence</p>
+          <p>at the celebration of their marriage</p>
+          <p class="italic-accent">— a love story begins forever —</p>
+        </div>
+
+        <!-- DATE BLOCK -->
+        <div class="date-block">
+          <div class="date-day">26</div>
+          <div class="date-month">June</div>
+          <div class="date-year">2026</div>
+          <div class="date-caption">Friday · Evening Ceremony</div>
+        </div>
+
+        <!-- COUNTDOWN -->
+        <div class="countdown" id="countdown">
+          <div class="cd-unit"><span class="cd-num" id="cdDays">--</span><span class="cd-label">Days</span></div>
+          <span class="cd-sep">·</span>
+          <div class="cd-unit"><span class="cd-num" id="cdHours">--</span><span class="cd-label">Hours</span></div>
+          <span class="cd-sep">·</span>
+          <div class="cd-unit"><span class="cd-num" id="cdMins">--</span><span class="cd-label">Minutes</span></div>
+          <span class="cd-sep">·</span>
+          <div class="cd-unit"><span class="cd-num" id="cdSecs">--</span><span class="cd-label">Seconds</span></div>
+        </div>
+
+        <div class="divider">
+          <div class="divider-line"></div>
+          <div class="divider-icon">❧</div>
+          <div class="divider-line"></div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+          <div class="footer-monogram">T &amp; T</div>
+          <div class="footer-note">With love · 26 · 06 · 2026</div>
+        </div>
+
+      </div><!-- .card-inner -->
+    </div><!-- .card -->
+  </div><!-- .card-wrap -->
+
+  <script>
+    /* ── Falling petals ── */
+    const field = document.getElementById('petalField');
+    const petalColors = ['#D4977A','#E8B4A0','#C97E65','#F5D6CC','#B87461'];
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const size = 8 + Math.random() * 10;
+      p.style.cssText = `
+        left:${Math.random()*100}%;
+        width:${size}px; height:${size*1.4}px;
+        background:${petalColors[Math.floor(Math.random()*petalColors.length)]};
+        animation-duration:${6 + Math.random()*10}s;
+        animation-delay:${Math.random()*12}s;
+        opacity:0;
+        border-radius: ${Math.random()>.5?'50% 0 50% 0':'0 50% 0 50%'};
+        transform: rotate(${Math.random()*360}deg);
+      `;
+      field.appendChild(p);
+    }
+
+    /* ── Floating hearts inside card ── */
+    const heartContainer = document.getElementById('heartsContainer');
+    const heartEmojis = ['♥','♡','❤'];
+    for (let i = 0; i < 12; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart-dot';
+      h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      h.style.cssText = `
+        left:${5 + Math.random()*90}%;
+        bottom:${Math.random()*60}%;
+        font-size:${10+Math.random()*12}px;
+        color:${Math.random()>.5?'var(--rose)':'var(--gold)'};
+        animation-duration:${4+Math.random()*5}s;
+        animation-delay:${Math.random()*8 + 3}s;
+      `;
+      heartContainer.appendChild(h);
+    }
+
+    /* ── Countdown ── */
+    function updateCountdown() {
+      const target = new Date('2026-06-26T18:00:00');
+      const now    = new Date();
+      const diff   = target - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML =
+          '<p style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:22px;color:var(--rose);text-align:center;">Today is the day! 🌸</p>';
+        return;
+      }
+
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000)  / 60000);
+      const secs  = Math.floor((diff % 60000)    / 1000);
+
+      const pad = n => String(n).padStart(2,'0');
+      document.getElementById('cdDays').textContent  = days;
+      document.getElementById('cdHours').textContent = pad(hours);
+      document.getElementById('cdMins').textContent  = pad(mins);
+      document.getElementById('cdSecs').textContent  = pad(secs);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
